@@ -1,0 +1,12 @@
+# Local image assets with limited usage rights
+assets/input_images/
+assets/screenshots/
+
+# Local generated / temporary outputs
+*.tmp
+*.log
+
+# Secrets
+.env
+*.key
+.env.*
