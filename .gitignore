@@ -10,3 +10,14 @@ assets/screenshots/
 .env
 *.key
 .env.*
+
+# Large local model files and generated outputs
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+models/
+outputs/
+ComfyUI/output/
