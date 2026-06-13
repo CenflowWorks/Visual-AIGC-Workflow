@@ -1,102 +1,85 @@
 # Visual-AIGC-Workflow
 
-Visual-AIGC-Workflow is a local visual AIGC workflow project for image style analysis, visual prompt translation, and structured model testing.
+Visual-AIGC-Workflow is a visual AIGC workflow project for image style analysis, prompt translation, local image generation, and workflow documentation.
 
-This project explores how local vision-language models can assist with visual style breakdown, prompt generation, and human-reviewed creative workflows.
+The project is organized as a safe, reviewable record of how visual ideas move from reference analysis and prompt design into local generation tests. It is not a model storage repository and does not include local checkpoints, generated images, paid assets, or restricted reference material.
 
 ## Current Status
 
 Version: v0.1
-Status: Private prototype / local workflow test
 
-The current workflow has verified that `qwen2.5vl:7b` can be used as a local visual analysis model for rough visual breakdown and first-draft prompt generation.
+v0.1 has completed the first local ComfyUI + SDXL Base text-to-image MVP test. This verifies that the local generation stack can load SDXL Base, run a basic text-to-image workflow, and produce one local image.
 
-## Workflow Structure
+This stage is focused on workflow validation and documentation, not final visual quality.
+
+## First Completed Workflow
+
+Local Generation Test 01 documents the first ComfyUI Desktop + SDXL Base generation run.
+
+Files:
+
+* [Local generation test record](generation_tests/local_generation_test_01_comfyui_sdxl.md)
+* [ComfyUI workflow JSON](workflows/sdxl_base_txt2img_test_01.json)
+
+The generated image is kept outside this repository. The SDXL checkpoint is also stored outside this repository.
+
+## Tools Used
+
+* ComfyUI Desktop
+* Stable Diffusion XL 1.0 Base
+* Git / GitHub
+* Codex-assisted documentation workflow
+
+## Repository Structure
 
 ```text
 Visual-AIGC-Workflow/
+  generation_tests/
+    local_generation_test_01_comfyui_sdxl.md
+
   workflows/
+    sdxl_base_txt2img_test_01.json
+    local_image_generation_startup_card_v0.1.md
     visual_prompt_translator_workflow_v0.1.md
 
   model_tests/
     local_visual_model_test_01_qwen25vl7b.md
 
+  prompts/
+    visual_analysis_prompt_v0.1.md
+
   assets/
     model_outputs/
-      20260612_output_01_qwen25vl7b_raw.md
 ```
 
-## Model Roles
+## Local-Only Boundary
 
-### qwen2.5vl:7b
+This repository is for workflow documentation and public-safe project records.
 
-Used as the main local visual analysis model.
+Do not commit:
 
-Current role:
+* model checkpoints or large model files
+* generated images
+* paid or restricted assets
+* private reference images
+* local runtime outputs
 
-* Image style analysis
-* Character / subject recognition
-* Color palette extraction
-* Layout and composition description
-* First-draft prompt generation
+Excluded file types and folders are tracked in `.gitignore`, including model extensions such as `.safetensors`, `.ckpt`, `.pt`, `.pth`, `.bin`, `.gguf`, plus local output folders.
 
-### gemma3:4b
+## Project Direction
 
-Used as a local text assistant / formatting helper.
+The long-term goal is to build a reusable visual AIGC workflow that can support:
 
-Current role:
+* image style analysis
+* visual prompt refinement
+* prompt translation between visual language and generation language
+* local image generation tests
+* public-safe case study documentation
+* portfolio-ready workflow evidence after review
 
-* Text structuring
-* Report formatting
-* Prompt template organization
-* Workflow documentation support
+## Next Planned Work
 
-## Human Review Layer
-
-This workflow is not fully automated.
-
-Final output still requires human review for:
-
-* Visual accuracy
-* Style tag correction
-* Prompt refinement
-* Copyright and asset boundary checks
-* Commercial usability
-
-## Asset Boundary
-
-Some input images used during testing are personal purchased or saved reference materials.
-
-These images are only used for local model testing, learning discussion, and workflow validation. They are not included in this repository and should not be used as public portfolio assets or commercial case materials.
-
-Local-only image assets are excluded through `.gitignore`.
-
-## Current Test Case
-
-The first test case evaluates `qwen2.5vl:7b` on a dark purple gothic anime poster-style image.
-
-The test record includes:
-
-* Test prompt
-* Raw model output
-* Human review
-* Model capability assessment
-* Copyright and asset boundary note
-
-See:
-
-```text
-model_tests/local_visual_model_test_01_qwen25vl7b.md
-```
-
-## Project Goal
-
-The long-term goal is to build a reusable Visual Prompt Translator workflow:
-
-```text
-Reference image
-→ Local visual model rough analysis
-→ Human aesthetic and commercial review
-→ Refined Chinese / English prompt
-→ Reusable workflow case
-```
+* refine visual prompts for clearer style control
+* document saved ComfyUI workflows
+* create a public-safe case study template
+* run future model and style tests only after review
