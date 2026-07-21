@@ -1,0 +1,27 @@
+name: Agent Dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Task description'
+        required: true
+        default: 'health-check'
+
+jobs:
+  dispatch:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Agent task info
+        shell: bash
+        run: |
+          echo "task=${{ github.event.inputs.task }}"
+          echo "runner=${RUNNER_NAME}"
+          echo "workspace=${GITHUB_WORKSPACE}"
+
+      - name: Repository status
+        shell: bash
+        run: git status --short
