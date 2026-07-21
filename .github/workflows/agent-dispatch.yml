@@ -1,0 +1,76 @@
+name: Agent Dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task to execute through the reviewed agent runner
+        required: true
+        type: choice
+        default: health-check
+        options:
+          - health-check
+          - repo-audit
+          - validate-workflows
+      runner_target:
+        description: Execution body
+        required: true
+        type: choice
+        default: github-hosted
+        options:
+          - github-hosted
+          - self-hosted
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-dispatch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  github-hosted:
+    if: ${{ inputs.runner_target == 'github-hosted' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run reviewed task
+        run: python scripts/agent_dispatch.py --task "${{ inputs.task }}" --output artifacts/agent-report.json
+
+      - name: Upload execution report
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-report-${{ inputs.task }}-${{ github.run_id }}
+          path: artifacts/agent-report.json
+          if-no-files-found: error
+          retention-days: 14
+
+  self-hosted:
+    if: ${{ inputs.runner_target == 'self-hosted' }}
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Python
+        shell: pwsh
+        run: python --version
+
+      - name: Run reviewed task
+        shell: pwsh
+        run: python scripts/agent_dispatch.py --task "${{ inputs.task }}" --output artifacts/agent-report.json
+
+      - name: Upload execution report
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-report-${{ inputs.task }}-${{ github.run_id }}
+          path: artifacts/agent-report.json
+          if-no-files-found: error
+          retention-days: 14
